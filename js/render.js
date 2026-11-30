@@ -11,6 +11,13 @@ function formatTime(iso) {
     });
 }
 
+export function formatClock(ms) {
+    return new Date(ms).toLocaleTimeString("en-CA", {
+        timeStyle: "short",
+        timeZone: "America/Vancouver",
+    });
+}
+
 function makeElement(tag, className, text) {
     const element = document.createElement(tag);
     element.className = className;
