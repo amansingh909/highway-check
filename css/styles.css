@@ -47,3 +47,9 @@ main{
         box-shadow: var(--card-hover-shadow);
 }
 
+.event-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+}
+
