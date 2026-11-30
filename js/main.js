@@ -39,7 +39,8 @@ async function loadHighway() {
         console.error(error);
         allEvents = [];
         checkedAt = null;
-        checked.textContent = ''; renderEvents(eventsList, []);
+        checked.textContent = ''; 
+        renderEvents(eventsList, []);
         status.textContent = 'Error loading events.';
     }
 }
