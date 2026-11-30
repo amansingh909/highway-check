@@ -1,6 +1,5 @@
 body{
-    background-color: goldenrod;
-    color: chocolate;
+    background-color: #303030;
     padding: 2rem;
     display: flex;
     justify-content: center;
@@ -8,11 +7,11 @@ body{
 
 main{
         --card-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        --card-primary-text-color: #06080b;
-        --card-secondary-text-color: #4a5b72;
+        --card-primary-text-color: #EBEBEB;
+        --card-secondary-text-color: #a8b8cc;
         --card-accent-color: #657d89;
-        --card-bg-color: #afa163;
-        --card-border-color: #4a5159;
+        --card-bg-color: #424242;
+        --card-border-color: #afa163;
         --card-shadow: 0 5px 15px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
         --card-hover-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
             
@@ -23,13 +22,13 @@ main{
 }
 
 
-ul{
+#events{
         list-style: none;
         padding: 0;
         margin: 0;
         display: grid;
         gap: 1.5rem;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 }
 
 #events > *{

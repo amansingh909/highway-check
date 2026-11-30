@@ -1,4 +1,5 @@
 import { fetchEvents } from './api.js';
+import { renderEvents } from './render.js';
 
 const highwaySelect = document.getElementById('highway');
 const typeFilterSelect = document.getElementById('type-filter');
@@ -14,12 +15,7 @@ async function updateEvents() {
     status.textContent = 'Loading...';
     try {
         const events = await fetchEvents(highway, type);
-        eventsList.innerHTML = '';
-        events.forEach(event => {
-            const li = document.createElement('li');
-            li.textContent = `${event.type}: ${event.description}`;
-            eventsList.appendChild(li);
-        });
+        renderEvents(eventsList, events);
         status.textContent = `${events.length} events found.`;
     } catch (error) {
         console.error(error);
