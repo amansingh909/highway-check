@@ -29,16 +29,17 @@ async function loadHighway() {
     status.textContent = 'Loading...';
     try {
         const events = await fetchEvents(highway);
-        cache.set(highway, { events, fetchedAt: Date.now() });
+        const fetchedAt = Date.now();
+        cache.set(highway, { events, fetchedAt });
         if (highway !== highwaySelect.value) return;
         allEvents = events;
-        checkedAt = Date.now();
+        checkedAt = fetchedAt;
         showEvents();
     } catch (error) {
         console.error(error);
         allEvents = [];
-        checkedAt = Date.now();
-        renderEvents(eventsList, []);
+        checkedAt = null;
+        checked.textContent = ''; renderEvents(eventsList, []);
         status.textContent = 'Error loading events.';
     }
 }
